@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="blush" data-accent="rose" data-shape="pill" data-marker="fill" data-scale="normal" data-font="sans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Wellness & Fit ✨</title>
+    <style>
+        :root {
+            --bg-color: #fff5f7;
+            --bg-gradient: linear-gradient(135deg, #fff5f7 0%, #fce7f3 100%);
+            --card-bg: rgba(255, 255, 255, 0.88);
+            --text-color: #3f2e3e;
+            --text-muted: #9d7a8c;
+            --border-color: #fbcfe8;
+            --accent: #f43f5e;
+            --accent-hover: #e11d48;
+            --accent-light: rgba(244, 63, 94, 0.14);
+            --shadow: 0 8px 24px rgba(244, 63, 94, 0.08);
+            --radius: 20px;
+            --cell-radius: 9999px;
+            --font-scale: 1rem;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        [data-theme="blush"] {
+            --bg-color: #fff5f7;
+            --bg-gradient: linear-gradient(135deg, #fff5f7 0%, #fce7f3 100%);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-color: #3f2e3e;
+            --text-muted: #9d7a8c;
+            --border-color: #fbcfe8;
+            --shadow: 0 8px 24px rgba(244, 63, 94, 0.08);
+        }
+
+        [data-theme="lavender"] {
+            --bg-color: #f5f3ff;
+            --bg-gradient: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-color: #2e1065;
+            --text-muted: #7c3aed;
+            --border-color: #ddd6fe;
+            --shadow: 0 8px 24px rgba(139, 92, 246, 0.08);
+        }
+
+        [data-theme="cream"] {
+            --bg-color: #fdfbf7;
+            --bg-gradient: linear-gradient(135deg, #fdfbf7 0%, #faedcd 100%);
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --text-color: #4a3f35;
+            --text-muted: #9c8978;
+            --border-color: #e6ccb2;
+            --shadow: 0 8px 24px rgba(212, 163, 115, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #18121e;
+            --bg-gradient: linear-gradient(135deg, #18121e 0%, #24172b 100%);
+            --card-bg: rgba(38, 26, 46, 0.9);
+            --text-color: #fdf2f8;
+            --text-muted: #c084fc;
+            --border-color: #4a2c5a;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        [data-theme="oled"] {
+            --bg-color: #000000;
+            --bg-gradient: #000000;
+            --card-bg: #141017;
+            --text-color: #ffffff;
+            --text-muted: #d8b4fe;
+            --border-color: #2e1d36;
+            --shadow: none;
+        }
+
+        [data-accent="rose"] { --accent: #f43f5e; --accent-hover: #e11d48; --accent-light: rgba(244, 63, 94, 0.15); }
+        [data-accent="pink"] { --accent: #ec4899; --accent-hover: #db2777; --accent-light: rgba(236, 72, 153, 0.15); }
+        [data-accent="purple"] { --accent: #a855f7; --accent-hover: #9333ea; --accent-light: rgba(168, 85, 247, 0.15); }
+        [data-accent="peach"] { --accent: #fb7185; --accent-hover: #f43f5e; --accent-light: rgba(251, 113, 133, 0.18); }
+        [data-accent="mint"] { --accent: #14b8a6; --accent-hover: #0d9488; --accent-light: rgba(20, 184, 166, 0.15); }
+
+        [data-shape="pill"] { --cell-radius: 9999px; }
+        [data-shape="rounded"] { --cell-radius: 12px; }
+        [data-shape="heart"] { --cell-radius: 16px 4px 16px 4px; }
+
+        [data-scale="compact"] { --font-scale: 0.9rem; }
+        [data-scale="normal"] { --font-scale: 1rem; }
+        [data-scale="large"] { --font-scale: 1.12rem; }
+
+        [data-font="sans"] { --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        [data-font="serif"] { --font-family: "Georgia", "Times New Roman", serif; }
+        [data-font="rounded"] { --font-family: "Trebuchet MS", "Arial Rounded MT Bold", sans-serif; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--font-scale);
+            padding: env(safe-area-inset-top, 16px) 16px env(safe-area-inset-bottom, 28px) 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-top: 8px;
+        }
+
+        .brand-title {
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .subtitle {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .icon-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            transition: 0.2s;
+        }
+        .icon-btn:active { transform: scale(0.92); }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .stat-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 4px;
+        }
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--accent-light);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 999px;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .today-header {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .date-badge {
+            font-size: 0.82rem;
+            color: var(--accent);
+            background: var(--accent-light);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 500;
+        }
+
+        .activities-toggles {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .activity-toggle-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .activity-toggle-btn.active {
+            background: var(--accent-light);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .extras-row {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding: 12px;
+            background: var(--bg-color);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+        .extra-block {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .extra-label {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        .mood-btns {
+            display: flex;
+            gap: 6px;
+        }
+        .mood-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .mood-btn.selected {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            transform: scale(1.12);
+        }
+
+        .water-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .water-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--accent);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .water-val {
+            font-weight: 600;
+            font-size: 0.92rem;
+            min-width: 55px;
+            text-align: center;
+        }
+
+        .note-input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 0.92rem;
+            resize: none;
+            height: 58px;
+        }
+        .note-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 4px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 9px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 600;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .cal-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .cal-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-transform: capitalize;
+        }
+        .sm-btn {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+        .day-cell {
+            aspect-ratio: 1;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--cell-radius);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.88rem;
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            transition: 0.15s;
+        }
+        .day-cell.empty {
+            border: none;
+            background: transparent;
+            cursor: default;
+        }
+        .day-cell.today {
+            border: 2px solid var(--accent);
+            font-weight: 700;
+        }
+        .day-markers {
+            display: flex;
+            gap: 2px;
+            margin-top: 2px;
+            align-items: center;
+            height: 8px;
+            font-size: 0.65rem;
+        }
+        .marker-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+        [data-marker="fill"] .day-cell.has-activity {
+            background: var(--accent-light);
+            border-color: var(--accent);
+        }
+
+        .year-months-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .year-month-block h4 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            text-transform: capitalize;
+        }
+        .year-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+        .year-day {
+            aspect-ratio: 1;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--cell-radius);
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+        }
+        .year-day.done {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+            z-index: 100;
+        }
+        .modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 600px;
+            max-height: 88vh;
+            overflow-y: auto;
+            border-top-left-radius: 26px;
+            border-top-right-radius: 26px;
+            padding: 22px;
+            transform: translateY(100%);
+            transition: 0.3s transform ease-out;
+            border-top: 1px solid var(--border-color);
+        }
+        .modal.open .modal-content {
+            transform: translateY(0);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .settings-section {
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .settings-section:last-child {
+            border-bottom: none;
+        }
+        .settings-section label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .options-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .opt-btn {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 12px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            flex: 1;
+            min-width: 75px;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .opt-btn.selected {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .act-manage-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .act-manage-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-color);
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+        .del-act-btn {
+            background: none;
+            border: none;
+            color: #f43f5e;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+        .add-act-row {
+            display: flex;
+            gap: 6px;
+        }
+        .text-input {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+        .emoji-input {
+            width: 50px;
+            text-align: center;
+            flex: none;
+        }
+        .backup-btns {
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-title">
+            <h1 id="appTitle">✨ Мій Трекер</h1>
+            <span class="subtitle" id="motivationQuote">Кожен крок наближає до гармонії 🌸</span>
+        </div>
+        <button class="icon-btn" id="settingsBtn" title="Налаштування">🌷</button>
+    </header>
+
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="stat-label">Серія поспіль</div>
+            <div class="stat-value" id="currentStreak">0 днів</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Активних днів</div>
+            <div class="stat-value" id="monthCount">0 днів</div>
+        </div>
+    </div>
+
+    <div class="card" style="padding: 12px 16px;">
+        <div class="goal-header">
+            <span>Ціль на місяць</span>
+            <span id="goalProgressText">0 / 16 днів</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="goalProgressFill"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="today-header">
+            <span>Сьогодні</span>
+            <span class="date-badge" id="todayDateStr"></span>
+        </div>
+        <div class="activities-toggles" id="todayTogglesContainer"></div>
+
+        <div class="extras-row" id="extrasSection">
+            <div class="extra-block" id="moodBlock">
+                <span class="extra-label">Самопочуття</span>
+                <div class="mood-btns" id="moodBtnsContainer">
+                    <button class="mood-btn" data-mood="🥰">🥰</button>
+                    <button class="mood-btn" data-mood="😊">😊</button>
+                    <button class="mood-btn" data-mood="😌">😌</button>
+                    <button class="mood-btn" data-mood="😴">😴</button>
+                </div>
+            </div>
+            <div class="extra-block" id="waterBlock">
+                <span class="extra-label">Водний баланс 💧</span>
+                <div class="water-controls">
+                    <button class="water-btn" id="waterMinus">-</button>
+                    <span class="water-val" id="waterVal">0 / 8</span>
+                    <button class="water-btn" id="waterPlus">+</button>
+                </div>
+            </div>
+        </div>
+
+        <textarea class="note-input" id="dayNote" placeholder="Нотатка дня (наприклад: пілатес 40 хв, прогулянка)..."></textarea>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" data-tab="monthTab">Календар</button>
+        <button class="tab-btn" data-tab="yearTab">Рік та Прогрес</button>
+    </div>
+
+    <div class="tab-content active" id="monthTab">
+        <div class="card">
+            <div class="cal-controls">
+                <button class="sm-btn" id="prevMonth">← Назад</button>
+                <div class="cal-title" id="monthTitle">Місяць Рік</div>
+                <button class="sm-btn" id="nextMonth">Вперед →</button>
+            </div>
+            <div class="weekdays">
+                <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Нд</div>
+            </div>
+            <div class="days-grid" id="monthDaysGrid"></div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="yearTab">
+        <div class="card">
+            <div class="cal-controls">
+                <button class="sm-btn" id="prevYear">←</button>
+                <div class="cal-title" id="yearTitle">2026</div>
+                <button class="sm-btn" id="nextYear">→</button>
+            </div>
+            <div class="year-months-list" id="yearMonthsContainer"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="dayModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="dayModalTitle">Дата</h3>
+                <button class="icon-btn" id="closeDayModal">✕</button>
+            </div>
+            <div class="activities-toggles" id="dayModalToggles"></div>
+            <textarea class="note-input" id="dayModalNote" placeholder="Нотатка за цей день..."></textarea>
+        </div>
+    </div>
+
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Налаштування стилю ✨</h3>
+                <button class="icon-btn" id="closeModal">✕</button>
+            </div>
+
+            <div class="settings-section">
+                <label>Назва трекера</label>
+                <input type="text" class="text-input" id="customTitleInput" style="width:100%;" placeholder="Наприклад: Моя гармонія ✨">
+            </div>
+
+            <div class="settings-section">
+                <label>Палітра фону (Тема)</label>
+                <div class="options-row" data-setting="theme">
+                    <button class="opt-btn" data-val="blush">Ніжний рожевий</button>
+                    <button class="opt-btn" data-val="lavender">Лаванда</button>
+                    <button class="opt-btn" data-val="cream">Кремовий</button>
+                    <button class="opt-btn" data-val="dark">Вечірній</button>
+                    <button class="opt-btn" data-val="oled">OLED</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <label>Акцентний відтінок</label>
+                <div class="options-row" data-setting="accent">
+                    <button class="opt-btn" data-val="rose">Троянда</button>
+                    <button class="opt-btn" data-val="pink">Півонія</button>
+                    <button class="opt-btn" data-val="purple">Орхідея</button>
+                    <button class="opt-btn" data-val="peach">Персик</button>
+                    <button class="opt-btn" data-val="mint">М'ята</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <label>Форма клітинок календаря</label>
+                <div class="options-row" data-setting="shape">
+                    <button class="opt-btn" data-val="pill">Круглі</button>
+                    <button class="opt-btn" data-val="rounded">М'які</button>
+                    <button class="opt-btn" data-val="heart">Пелюстки</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <label>Позначки у календарі</label>
+                <div class="options-row" data-setting="marker">
+                    <button class="opt-btn" data-val="fill">Заливка + крапки</button>
+                    <button class="opt-btn" data-val="emoji">Емодзі активностей</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <label>Стиль шрифту та розмір</label>
+                <div class="options-row" data-setting="font" style="margin-bottom:8px;">
+                    <button class="opt-btn" data-val="sans">Сучасний</button>
+                    <button class="opt-btn" data-val="serif">Елегантний</button>
+                    <button class="opt-btn" data-val="rounded">Округлий</button>
+                </div>
+                <div class="options-row" data-setting="scale">
+                    <button class="opt-btn" data-val="compact">Компактний</button>
+                    <button class="opt-btn" data-val="normal">Середній</button>
+                    <button class="opt-btn" data-val="large">Великий</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <label>Ціль активних днів на місяць</label>
+                <div class="options-row" data-setting="monthlyGoal">
+                    <button class="opt-btn" data-val="12">12 днів</button>
+                    <button class="opt-btn" data-val="16">16 днів</button>
+                    <button class="opt-btn" data-val="20">20 днів</button>
+                    <button class="opt-btn" data-val="25">25 днів</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <label>Додаткові віджети на головній</label>
+                <div class="options-row">
+                    <button class="opt-btn" id="toggleMoodWidget">Настрій: Увімк.</button>
+                    <button class="opt-btn" id="toggleWaterWidget">Вода: Увімк.</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <label>Мої активності (можна додавати свої)</label>
+                <div class="act-manage-list" id="actManageList"></div>
+                <div class="add-act-row">
+                    <input type="text" class="text-input emoji-input" id="newActIcon" value="🧘‍♀️" maxlength="2">
+                    <input type="text" class="text-input" id="newActName" placeholder="Назва (напр. Йога, Пілатес)">
+                    <button class="sm-btn" id="addActBtn" style="background:var(--accent); color:#fff; border:none;">Додати</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <label>Збереження даних</label>
+                <div class="backup-btns">
+                    <button class="sm-btn" id="exportBtn" style="flex:1;">Зберегти копію (JSON)</button>
+                    <button class="sm-btn" id="importBtn" style="flex:1;">Відновити з файлу</button>
+                    <input type="file" id="importFile" style="display:none;" accept=".json">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const QUOTES = [
+            "Кожен крок наближає до гармонії 🌸",
+            "Турбота про себе — найкраща інвестиція ✨",
+            "Ти сильніша, ніж здається 💖",
+            "Маленькі звички створюють великі зміни 🌷",
+            "Насолоджуйся рухом і своїм тілом 🦋"
+        ];
+
+        const DEFAULT_ACTIVITIES = [
+            { id: 'workout', name: 'Тренування', icon: '🧘‍♀️', color: '#f43f5e' },
+            { id: 'charge', name: 'Ранкова зарядка', icon: '🌸', color: '#a855f7' },
+            { id: 'stretch', name: 'Розтяжка / Стретчинг', icon: '🩰', color: '#ec4899' }
+        ];
+
+        let state = {
+            title: '✨ Мій Трекер',
+            theme: 'blush',
+            accent: 'rose',
+            shape: 'pill',
+            marker: 'fill',
+            font: 'sans',
+            scale: 'normal',
+            monthlyGoal: '16',
+            showMood: true,
+            showWater: true,
+            activities: DEFAULT_ACTIVITIES,
+            records: {}
+        };
+
+        function loadData() {
+            const saved = localStorage.getItem('wellness_fem_tracker_v1');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    state = { ...state, ...parsed };
+                } catch(e) {}
+            }
+            applySettingsToDOM();
+        }
+
+        function saveData() {
+            localStorage.setItem('wellness_fem_tracker_v1', JSON.stringify(state));
+        }
+
+        function applySettingsToDOM() {
+            const root = document.documentElement;
+            root.setAttribute('data-theme', state.theme);
+            root.setAttribute('data-accent', state.accent);
+            root.setAttribute('data-shape', state.shape);
+            root.setAttribute('data-marker', state.marker);
+            root.setAttribute('data-font', state.font);
+            root.setAttribute('data-scale', state.scale);
+
+            document.getElementById('appTitle').innerText = state.title || '✨ Мій Трекер';
+            document.getElementById('customTitleInput').value = state.title || '';
+
+            document.getElementById('moodBlock').style.display = state.showMood ? 'flex' : 'none';
+            document.getElementById('waterBlock').style.display = state.showWater ? 'flex' : 'none';
+            document.getElementById('extrasSection').style.display = (!state.showMood && !state.showWater) ? 'none' : 'flex';
+
+            document.getElementById('toggleMoodWidget').innerText = `Настрій: ${state.showMood ? 'Увімк.' : 'Вимк.'}`;
+            document.getElementById('toggleMoodWidget').classList.toggle('selected', state.showMood);
+
+            document.getElementById('toggleWaterWidget').innerText = `Вода: ${state.showWater ? 'Увімк.' : 'Вимк.'}`;
+            document.getElementById('toggleWaterWidget').classList.toggle('selected', state.showWater);
+
+            document.querySelectorAll('.options-row[data-setting]').forEach(row => {
+                const setting = row.getAttribute('data-setting');
+                const val = String(state[setting]);
+                row.querySelectorAll('.opt-btn').forEach(btn => {
+                    btn.classList.toggle('selected', btn.getAttribute('data-val') === val);
+                });
+            });
+        }
+
+        let currentMonthDate = new Date();
+        let currentYear = new Date().getFullYear();
+
+        function getLocalDateString(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        const todayStr = getLocalDateString(new Date());
+        document.getElementById('todayDateStr').innerText = new Date().toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' });
+        document.getElementById('motivationQuote').innerText = QUOTES[new Date().getDate() % QUOTES.length];
+
+        function ensureRecord(dateStr) {
+            if (!state.records[dateStr]) {
+                state.records[dateStr] = { activities: {}, note: '', mood: '', water: 0 };
+            }
+            return state.records[dateStr];
+        }
+
+        function renderToday() {
+            const container = document.getElementById('todayTogglesContainer');
+            container.innerHTML = '';
+            const dayData = ensureRecord(todayStr);
+
+            state.activities.forEach(act => {
+                const isActive = !!dayData.activities[act.id];
+                const btn = document.createElement('button');
+                btn.className = `activity-toggle-btn ${isActive ? 'active' : ''}`;
+                btn.innerHTML = `<span>${act.icon} ${act.name}</span><span>${isActive ? '💖' : '🤍'}</span>`;
+                btn.onclick = () => {
+                    dayData.activities[act.id] = !isActive;
+                    saveData();
+                    renderAll();
+                };
+                container.appendChild(btn);
+            });
+
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.classList.toggle('selected', btn.getAttribute('data-mood') === dayData.mood);
+            });
+
+            document.getElementById('waterVal').innerText = `${dayData.water || 0} / 8`;
+
+            const noteInput = document.getElementById('dayNote');
+            noteInput.value = dayData.note || '';
+            noteInput.oninput = (e) => {
+                dayData.note = e.target.value;
+                saveData();
+            };
+        }
+
+        document.querySelectorAll('.mood-btn').forEach(btn => {
+            btn.onclick = () => {
+                const dayData = ensureRecord(todayStr);
+                const m = btn.getAttribute('data-mood');
+                dayData.mood = (dayData.mood === m) ? '' : m;
+                saveData();
+                renderToday();
+            };
+        });
+
+        document.getElementById('waterPlus').onclick = () => {
+            const dayData = ensureRecord(todayStr);
+            dayData.water = Math.min(15, (dayData.water || 0) + 1);
+            saveData();
+            renderToday();
+        };
+
+        document.getElementById('waterMinus').onclick = () => {
+            const dayData = ensureRecord(todayStr);
+            dayData.water = Math.max(0, (dayData.water || 0) - 1);
+            saveData();
+            renderToday();
+        };
+
+        let selectedModalDate = null;
+        const dayModal = document.getElementById('dayModal');
+
+        function openDayModal(dateStr) {
+            selectedModalDate = dateStr;
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dateObj = new Date(y, m - 1, d);
+            document.getElementById('dayModalTitle').innerText = dateObj.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            const dayData = ensureRecord(dateStr);
+            const togglesWrap = document.getElementById('dayModalToggles');
+            togglesWrap.innerHTML = '';
+
+            state.activities.forEach(act => {
+                const isActive = !!dayData.activities[act.id];
+                const btn = document.createElement('button');
+                btn.className = `activity-toggle-btn ${isActive ? 'active' : ''}`;
+                btn.innerHTML = `<span>${act.icon} ${act.name}</span><span>${isActive ? '💖' : '🤍'}</span>`;
+                btn.onclick = () => {
+                    dayData.activities[act.id] = !dayData.activities[act.id];
+                    saveData();
+                    openDayModal(dateStr);
+                    renderAll();
+                };
+                togglesWrap.appendChild(btn);
+            });
+
+            const mNote = document.getElementById('dayModalNote');
+            mNote.value = dayData.note || '';
+            mNote.oninput = (e) => {
+                dayData.note = e.target.value;
+                saveData();
+            };
+
+            dayModal.classList.add('open');
+        }
+
+        document.getElementById('closeDayModal').onclick = () => dayModal.classList.remove('open');
+
+        function renderMonthCalendar() {
+            const year = currentMonthDate.getFullYear();
+            const month = currentMonthDate.getMonth();
+            document.getElementById('monthTitle').innerText = new Date(year, month).toLocaleDateString('uk-UA', { month: 'long', year: 'numeric' });
+
+            const grid = document.getElementById('monthDaysGrid');
+            grid.innerHTML = '';
+
+            const firstDayIndex = (new Date(year, month, 1).getDay() + 6) % 7;
+            const totalDays = new Date(year, month + 1, 0).getDate();
+
+            for (let i = 0; i < firstDayIndex; i++) {
+                const empty = document.createElement('div');
+                empty.className = 'day-cell empty';
+                grid.appendChild(empty);
+            }
+
+            for (let d = 1; d <= totalDays; d++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const cell = document.createElement('div');
+                cell.className = `day-cell ${dateStr === todayStr ? 'today' : ''}`;
+                
+                const dayData = state.records[dateStr];
+                const activeActs = dayData ? state.activities.filter(a => dayData.activities[a.id]) : [];
+                
+                if (activeActs.length > 0) cell.classList.add('has-activity');
+                cell.innerHTML = `<span>${d}</span>`;
+                
+                if (activeActs.length > 0) {
+                    const markersDiv = document.createElement('div');
+                    markersDiv.className = 'day-markers';
+                    if (state.marker === 'emoji') {
+                        markersDiv.innerText = activeActs.slice(0, 2).map(a => a.icon).join('');
+                    } else {
+                        activeActs.forEach(act => {
+                            const m = document.createElement('div');
+                            m.className = 'marker-dot';
+                            m.style.background = act.color || 'var(--accent)';
+                            markersDiv.appendChild(m);
+                        });
+                    }
+                    cell.appendChild(markersDiv);
+                }
+
+                cell.onclick = () => openDayModal(dateStr);
+                grid.appendChild(cell);
+            }
+        }
+
+        function renderYearView() {
+            document.getElementById('yearTitle').innerText = currentYear;
+            const container = document.getElementById('yearMonthsContainer');
+            container.innerHTML = '';
+
+            for (let m = 0; m < 12; m++) {
+                const monthBlock = document.createElement('div');
+                monthBlock.className = 'year-month-block';
+                const monthName = new Date(currentYear, m).toLocaleDateString('uk-UA', { month: 'long' });
+                
+                monthBlock.innerHTML = `<h4>${monthName}</h4>`;
+                const daysGrid = document.createElement('div');
+                daysGrid.className = 'year-days';
+
+                const totalDays = new Date(currentYear, m + 1, 0).getDate();
+                for (let d = 1; d <= totalDays; d++) {
+                    const dateStr = `${currentYear}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                    const dayEl = document.createElement('div');
+                    dayEl.className = 'year-day';
+                    dayEl.innerText = d;
+
+                    const dayData = state.records[dateStr];
+                    if (dayData && Object.values(dayData.activities).some(v => v)) {
+                        dayEl.classList.add('done');
+                    }
+                    dayEl.onclick = () => openDayModal(dateStr);
+                    daysGrid.appendChild(dayEl);
+                }
+                monthBlock.appendChild(daysGrid);
+                container.appendChild(monthBlock);
+            }
+        }
+
+        function updateStats() {
+            const year = currentMonthDate.getFullYear();
+            const month = currentMonthDate.getMonth();
+            let monthTotal = 0;
+
+            Object.keys(state.records).forEach(dateStr => {
+                const [y, m] = dateStr.split('-').map(Number);
+                if (y === year && m === (month + 1)) {
+                    if (Object.values(state.records[dateStr].activities).some(v => v)) {
+                        monthTotal++;
+                    }
+                }
+            });
+
+            document.getElementById('monthCount').innerText = `${monthTotal} днів`;
+
+            const goal = parseInt(state.monthlyGoal || '16', 10);
+            const pct = Math.min(100, Math.round((monthTotal / goal) * 100));
+            document.getElementById('goalProgressText').innerText = `${monthTotal} / ${goal} днів (${pct}%)`;
+            document.getElementById('goalProgressFill').style.width = `${pct}%`;
+
+            let streak = 0;
+            let d = new Date();
+            while (true) {
+                const ds = getLocalDateString(d);
+                const dayData = state.records[ds];
+                if (dayData && Object.values(dayData.activities).some(v => v)) {
+                    streak++;
+                    d.setDate(d.getDate() - 1);
+                } else {
+                    if (ds === todayStr) {
+                        d.setDate(d.getDate() - 1);
+                        const dsYesterday = getLocalDateString(d);
+                        const yesterdayData = state.records[dsYesterday];
+                        if (yesterdayData && Object.values(yesterdayData.activities).some(v => v)) {
+                            continue;
+                        }
+                    }
+                    break;
+                }
+            }
+            document.getElementById('currentStreak').innerText = `${streak} днів`;
+        }
+
+        function renderManageActivities() {
+            const list = document.getElementById('actManageList');
+            list.innerHTML = '';
+            state.activities.forEach((act, idx) => {
+                const item = document.createElement('div');
+                item.className = 'act-manage-item';
+                item.innerHTML = `<span>${act.icon} ${act.name}</span>`;
+                if (state.activities.length > 1) {
+                    const delBtn = document.createElement('button');
+                    delBtn.className = 'del-act-btn';
+                    delBtn.innerText = 'Видалити';
+                    delBtn.onclick = () => {
+                        state.activities.splice(idx, 1);
+                        saveData();
+                        renderManageActivities();
+                        renderAll();
+                    };
+                    item.appendChild(delBtn);
+                }
+                list.appendChild(item);
+            });
+        }
+
+        document.getElementById('addActBtn').onclick = () => {
+            const nameInput = document.getElementById('newActName');
+            const iconInput = document.getElementById('newActIcon');
+            const name = nameInput.value.trim();
+            const icon = iconInput.value.trim() || '✨';
+            if (!name) return;
+
+            const colors = ['#f43f5e', '#a855f7', '#ec4899', '#14b8a6', '#f59e0b'];
+            const color = colors[state.activities.length % colors.length];
+
+            state.activities.push({
+                id: 'act_' + Date.now(),
+                name: name,
+                icon: icon,
+                color: color
+            });
+            nameInput.value = '';
+            saveData();
+            renderManageActivities();
+            renderAll();
+        };
+
+        function renderAll() {
+            renderToday();
+            renderMonthCalendar();
+            renderYearView();
+            updateStats();
+        }
+
+        document.getElementById('prevMonth').onclick = () => {
+            currentMonthDate.setMonth(currentMonthDate.getMonth() - 1);
+            renderMonthCalendar();
+            updateStats();
+        };
+        document.getElementById('nextMonth').onclick = () => {
+            currentMonthDate.setMonth(currentMonthDate.getMonth() + 1);
+            renderMonthCalendar();
+            updateStats();
+        };
+        document.getElementById('prevYear').onclick = () => { currentYear--; renderYearView(); };
+        document.getElementById('nextYear').onclick = () => { currentYear++; renderYearView(); };
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.onclick = (e) => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                e.target.classList.add('active');
+                document.getElementById(e.target.getAttribute('data-tab')).classList.add('active');
+            };
+        });
+
+        const modal = document.getElementById('settingsModal');
+        document.getElementById('settingsBtn').onclick = () => {
+            renderManageActivities();
+            modal.classList.add('open');
+        };
+        document.getElementById('closeModal').onclick = () => modal.classList.remove('open');
+
+        document.getElementById('customTitleInput').oninput = (e) => {
+            state.title = e.target.value;
+            saveData();
+            applySettingsToDOM();
+        };
+
+        document.getElementById('toggleMoodWidget').onclick = () => {
+            state.showMood = !state.showMood;
+            saveData();
+            applySettingsToDOM();
+        };
+
+        document.getElementById('toggleWaterWidget').onclick = () => {
+            state.showWater = !state.showWater;
+            saveData();
+            applySettingsToDOM();
+        };
+
+        document.querySelectorAll('.options-row[data-setting]').forEach(row => {
+            const setting = row.getAttribute('data-setting');
+            row.querySelectorAll('.opt-btn').forEach(btn => {
+                btn.onclick = () => {
+                    state[setting] = btn.getAttribute('data-val');
+                    saveData();
+                    applySettingsToDOM();
+                    renderAll();
+                };
+            });
+        });
+
+        document.getElementById('exportBtn').onclick = () => {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", "wellness_backup.json");
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+        };
+
+        document.getElementById('importBtn').onclick = () => document.getElementById('importFile').click();
+        document.getElementById('importFile').onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                try {
+                    state = { ...state, ...JSON.parse(event.target.result) };
+                    saveData();
+                    applySettingsToDOM();
+                    renderAll();
+                    alert('Дані відновлено!');
+                    modal.classList.remove('open');
+                } catch(err) {
+                    alert('Помилка читання файлу!');
+                }
+            };
+            reader.readAsText(file);
+        };
+
+        loadData();
+        renderAll();
+    </script>
+</body>
+</html>
