@@ -4,7 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Wellness & Fit ✨</title>
-    <style>
+   <link id="ios-icon" rel="apple-touch-icon" href="">
+<script>
+  (function() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 512;
+    const ctx = canvas.getContext('2d');
+    
+    // Нежный розовый градиент фона
+    const grad = ctx.createLinearGradient(0, 0, 512, 512);
+    grad.addColorStop(0, '#ff85a2');
+    grad.addColorStop(1, '#f43f5e');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 512, 512);
+    
+    // Декоративный полупрозрачный круг по центру
+    ctx.beginPath();
+    ctx.arc(256, 256, 175, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+    ctx.fill();
+    
+    // Центральный символ
+    ctx.font = '210px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('✨', 256, 272);
+    
+    document.getElementById('ios-icon').href = canvas.toDataURL('image/png');
+  })();
+</script> <style>
         :root {
             --bg-color: #fff5f7;
             --bg-gradient: linear-gradient(135deg, #fff5f7 0%, #fce7f3 100%);
